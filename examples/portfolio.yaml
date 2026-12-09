@@ -24,10 +24,9 @@ organizations:
   - id: org.nih-nia
     name: National Institute on Aging
     acronym: NIA
+    ror_id: https://ror.org/049v75w11
     type: government
     country: US
-    # ror_id omitted: the ORGANIZATION spec marks this one TBD pending confirmation
-    # against the ROR registry.
 
 persons:
   - id: person.a1b2c3
