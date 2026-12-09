@@ -11,9 +11,9 @@ description: >-
   as a mixin would duplicate portal metadata onto every program appearing on the portal and
   would make "which programs share this portal?" hard to ask.
 
-  This file contributes no reference slots; nothing in Phase 1 points at PORTAL. The slot
-  pointing FROM a portal AT an organization (maintaining_organization) is declared in
-  organization.yaml, alongside the class it targets, per the convention in props.yaml.
+  Reference slots contributed by this file: portals. The slot pointing FROM a portal AT an
+  organization (maintaining_organization) is declared in organization.yaml, alongside the
+  class it targets, per the convention in props.yaml.
 
 license: Apache-2.0
 see_also:
@@ -58,6 +58,24 @@ enums:
         description: Was public, but is no longer maintained or has been taken down.
 
 slots:
+
+  # --- Reference slots targeting Portal -------------------------------------
+  portals:
+    title: Portals
+    description: >-
+      The portal(s) on which this entity's data, tools, or documentation are surfaced to
+      external users.
+    range: Portal
+    multivalued: true
+    inlined: false
+    comments:
+      - >-
+        Stored in one direction only (on the entity that points at the portal). Questions
+        such as "which programs does this portal surface?" are answered by querying the
+        relationship in reverse, not by a second slot on PORTAL that could drift.
+      - >-
+        Not the portal's URL, name, or Synapse project ID. Always a portal id, e.g.
+        portal.amp-als.
 
   launch_date:
     title: Launch Date
@@ -177,11 +195,12 @@ classes:
           - value: org.sage-bionetworks
     comments:
       - >-
-        The PROGRAM-to-PORTAL relationship is deliberately absent (2026-07-15). It is
-        many-to-many, and whether it is expressed as a slot on PROGRAM or as a separate
-        PROGRAM_MAPPING table is an open modelling question awaiting DMG sign-off. Adding
-        either form now would prejudge the decision and create migration debt. Matches the
-        equivalent note on PROGRAM.
+        The PROGRAM-to-PORTAL relationship is many-to-many and is stored on PROGRAM, as the
+        multivalued portals slot (decided 2026-12-09, replacing the 2026-07-15 note that
+        left it open). PORTAL carries no programs slot: "which programs does this portal
+        surface?" is answered by querying Program.portals in reverse. A separate
+        PROGRAM_MAPPING table was considered and not adopted, because the relationship
+        carries no attributes of its own; revisit only if it needs one (e.g. dates).
       - >-
         No synapse_project_id slot (2026-07-15). Portals do not always map to a single
         Synapse project — some span several. Revisit if a genuine need emerges.

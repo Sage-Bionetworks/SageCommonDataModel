@@ -24,10 +24,9 @@ organizations:
   - id: org.nih-nia
     name: National Institute on Aging
     acronym: NIA
+    ror_id: https://ror.org/049v75w11
     type: government
     country: US
-    # ror_id omitted: the ORGANIZATION spec marks this one TBD pending confirmation
-    # against the ROR registry.
 
 persons:
   - id: person.a1b2c3
@@ -42,8 +41,8 @@ persons:
     primary_affiliation: org.sage-bionetworks
 
 portals:
-  # A portal referencing its maintaining organization. No program is linked from here:
-  # the PROGRAM-to-PORTAL relationship is an open modelling question, not yet implemented.
+  # A portal referencing its maintaining organization. Programs point at portals (see
+  # program.amp-als below); the portal does not point back.
   - id: portal.amp-als
     name: AMP ALS Portal
     description: >-
@@ -54,8 +53,44 @@ portals:
     url: https://ampals.synapse.org
     status: active
     maintaining_organization: org.sage-bionetworks
+  - id: portal.ad-knowledge-portal
+    name: AD Knowledge Portal
+    description: >-
+      The AD Knowledge Portal shares data, analyses, and tools from NIA-funded Alzheimer's
+      disease research programs with the research community.
+    url: https://adknowledgeportal.synapse.org
+    status: active
+    maintaining_organization: org.sage-bionetworks
+  - id: portal.elite-portal
+    name: ELITE Portal
+    description: >-
+      The ELITE Portal shares data and resources from NIA-supported studies of exceptional
+      longevity and healthy aging with the research community.
+    url: https://eliteportal.synapse.org
+    status: active
+    maintaining_organization: org.sage-bionetworks
 
 programs:
+  # Two programs that share the name CDCP: each portal runs its own Community Data
+  # Contribution Program, so each is a separate record with its own id and one portal.
+  - id: program.adkp-cdcp
+    name: CDCP
+    description: >-
+      The AD Knowledge Portal's Community Data Contribution Program (CDCP) shares data and
+      resources relevant to Alzheimer's disease that are funded ad hoc rather than through
+      a program for which Sage is the data coordinating center.
+    status: active
+    portals:
+      - portal.ad-knowledge-portal
+  - id: program.elite-cdcp
+    name: CDCP
+    description: >-
+      The ELITE Community Data Contribution Program (CDCP) shares data and resources
+      relevant to exceptional longevity that are not directly funded through the
+      NIA-supported ELITE consortia.
+    status: active
+    portals:
+      - portal.elite-portal
   - id: program.amp-ad
     name: AMP-AD
     description: >-
@@ -73,6 +108,8 @@ programs:
       generating and sharing multi-omic data on amyotrophic lateral sclerosis. It coordinates
       contributions across consortium members and surfaces them through the AMP ALS Portal.
     status: active
+    portals:
+      - portal.amp-als
 
 projects:
   - id: project.amp-als.answer-als

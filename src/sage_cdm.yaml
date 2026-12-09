@@ -10,9 +10,9 @@ description: >-
   an individual entity file when you want just that class and its dependencies.
 
   Phase 1 entities: ORGANIZATION, PERSON, PORTAL, PROGRAM, PROJECT, STUDY.
+  PROGRAM-to-PORTAL is many-to-many, stored as the multivalued Program.portals slot.
   Not yet implemented: the role-assignment relationship connecting PERSON to PROGRAM /
-  PROJECT / STUDY, and the many-to-many PROGRAM-to-PORTAL relationship (open modelling
-  question, tracked separately).
+  PROJECT / STUDY.
 
 license: Apache-2.0
 see_also:
