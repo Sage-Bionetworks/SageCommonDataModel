@@ -62,7 +62,7 @@ portals:
     url: https://adknowledgeportal.synapse.org
     status: active
     maintaining_organization: org.sage-bionetworks
-  - id: portal.elite
+  - id: portal.elite-portal
     name: ELITE Portal
     description: >-
       The ELITE Portal shares data and resources from NIA-supported studies of exceptional
@@ -91,7 +91,7 @@ programs:
       NIA-supported ELITE consortia.
     status: active
     portals:
-      - portal.elite
+      - portal.elite-portal
   - id: program.amp-ad
     name: AMP-AD
     description: >-

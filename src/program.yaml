@@ -100,7 +100,7 @@ classes:
           The portal(s) on which this program's data, tools, or documentation are surfaced.
           Optional: a program is often, but not always, surfaced through a portal.
         examples:
-          - value: portal.elite
+          - value: portal.elite-portal
         comments:
           - >-
             A program genuinely surfaced on several portals lists each one: one program
