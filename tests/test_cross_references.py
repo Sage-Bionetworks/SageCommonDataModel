@@ -36,7 +36,7 @@ def _references(portfolio):
         ],
     }
     multi = {
-        "programs": [("funding_source", "organizations")],
+        "programs": [("funding_source", "organizations"), ("portals", "portals")],
         "projects": [("funding_source", "organizations")],
         "studies": [("contributing_organizations", "organizations")],
     }
@@ -72,6 +72,7 @@ def test_the_example_actually_exercises_every_reference_slot(portfolio):
         "project",
         "primary_contact",
         "contributing_organizations",
+        "portals",
     }
 
 

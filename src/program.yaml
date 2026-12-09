@@ -7,7 +7,8 @@ description: >-
   funders, and is often (but not always) surfaced through a portal. Examples: AMP-AD,
   AMP-ALS, CLASSIC, Exceptional Longevity, MODEL-AD, NF-OSI, TREAT-AD.
 
-  Reference slots contributed by this file: program.
+  Reference slots contributed by this file: program. PROGRAM also uses portals, which is
+  declared in portal.yaml alongside the class it targets.
 
 license: Apache-2.0
 see_also:
@@ -24,6 +25,7 @@ imports:
   - linkml:types
   - base_entity
   - organization
+  - portal
 
 slots:
 
@@ -54,6 +56,7 @@ classes:
       - description
       - status
       - funding_source
+      - portals
     slot_usage:
       id:
         description: >-
@@ -64,6 +67,7 @@ classes:
           - value: program.amp-ad
           - value: program.nf-osi
           - value: program.exceptional-longevity
+          - value: program.elite-cdcp
         comments:
           - >-
             Never a Sage Finance Program Code. Finance codes are tracked in the
@@ -91,6 +95,21 @@ classes:
         description: >-
           The organization(s) funding this program. Multiple funders per program is common —
           AMP programs typically combine industry, NIH, and foundation partners.
+      portals:
+        description: >-
+          The portal(s) on which this program's data, tools, or documentation are surfaced.
+          Optional: a program is often, but not always, surfaced through a portal.
+        examples:
+          - value: portal.elite
+        comments:
+          - >-
+            A program genuinely surfaced on several portals lists each one: one program
+            record per program, not a second record because it appears on a second portal.
+          - >-
+            The reverse also holds: programs that share a name across portals but are run
+            separately are separate records. Each portal's Community Data Contribution
+            Program (CDCP) is its own program (e.g. program.elite-cdcp,
+            program.adkp-cdcp), each with one portal.
     comments:
       - >-
         No start_date or end_date in Phase 1 (2026-07-21). Lifecycle is captured via status.
@@ -100,6 +119,6 @@ classes:
         No website_url in Phase 1 (2026-07-21). Program websites overlap with portal URLs
         and add complexity for questionable value.
       - >-
-        The PROGRAM-to-PORTAL relationship is deliberately absent. Whether it is a slot on
-        PROGRAM or a separate PROGRAM_MAPPING table is an open modelling question awaiting
-        DMG sign-off; adding a slot now would prejudge it and create migration debt.
+        PROGRAM-to-PORTAL is stored here as the multivalued portals slot (decided
+        2026-12-09). See the matching note on PORTAL for why it is not a separate
+        PROGRAM_MAPPING table.

@@ -1,14 +1,19 @@
 # Example PROGRAM record.
 # Validate with:
 #   linkml-validate -s src/sage_cdm.yaml -C Program examples/program.yaml
-id: program.amp-ad
-name: AMP-AD
+#
+# CDCP (Community Data Contribution Program) is a name several portals use for the same
+# kind of thing: data that is funded ad hoc and for which Sage is not the DCC. Each
+# portal's CDCP is its own PROGRAM record with its own id, even though the names match.
+# funding_source is left out because CDCP contributions are funded ad hoc.
+id: program.elite-cdcp
+name: CDCP
 description: >-
-  The Accelerating Medicines Partnership program for Alzheimer's Disease (AMP-AD) is a
-  precompetitive partnership among government, industry, and non-profit organizations
-  focused on discovering novel, clinically-relevant therapeutic targets and developing
-  biomarkers to help validate existing therapeutic targets for Alzheimer's disease.
+  The ELITE Community Data Contribution Program (CDCP) is a way to share data and other
+  resources that are not directly funded through the NIA-supported ELITE consortia.
+  Community contributions complement existing datasets or fill an unmet need for resources
+  relevant to the study of exceptional longevity.
 status: active
-funding_source:
-  - org.nih-nia
+portals:
+  - portal.elite
 source: manual curation

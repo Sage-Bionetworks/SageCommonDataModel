@@ -57,10 +57,11 @@ slots it contributes in its header.
 
 Phase 1 entities implemented: ORGANIZATION, PERSON, PORTAL, PROGRAM, PROJECT, STUDY.
 
+PROGRAM-to-PORTAL is many-to-many and is stored on PROGRAM as the multivalued `portals`
+slot; PORTAL does not point back, and the reverse question is answered by query.
+
 Not yet implemented: the role-assignment relationship connecting PERSON to PROGRAM /
-PROJECT / STUDY, and the many-to-many PROGRAM-to-PORTAL relationship — whether that is a
-slot on PROGRAM or a separate PROGRAM_MAPPING table is an open modelling question awaiting
-DMG sign-off, so neither PROGRAM nor PORTAL points at the other. Work is tracked on the
+PROJECT / STUDY. Work is tracked on the
 [SCDM board](https://sagebionetworks.jira.com/jira/software/c/projects/SCDM/boards/2391)
 under [SCDM-1](https://sagebionetworks.jira.com/browse/SCDM-1).
 
